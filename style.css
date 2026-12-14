@@ -1,0 +1,81 @@
+:root {
+  --bg: #f6f7fb; --card: #fff; --text: #1c2333; --muted: #6b7280;
+  --line: #e5e7eb; --accent: #4f46e5; --accent-soft: #eef2ff;
+  --red: #dc2626; --red-bg: #fef2f2; --orange: #ea580c; --orange-bg: #fff7ed;
+  --amber: #b45309; --amber-bg: #fffbeb; --green: #15803d; --green-bg: #f0fdf4;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+}
+.top { text-align: center; padding: 36px 16px 8px; }
+.top h1 { margin: 0; font-size: 30px; }
+.sub { color: var(--muted); margin: 6px 0 0; }
+main { max-width: 920px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; text-align: center;
+}
+.stat b { display: block; font-size: 24px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.stat.warn b { color: var(--red); }
+.panel {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.panel-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.panel-head h2 { margin: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, .file-btn, select, input {
+  font: inherit; border: 1px solid var(--line); border-radius: 9px;
+  padding: 7px 12px; background: #fff; color: var(--text);
+}
+button, .file-btn { cursor: pointer; }
+button:hover, .file-btn:hover { border-color: var(--accent); }
+.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.danger { color: var(--red); }
+.sub-item {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px;
+}
+.sub-item .grow { flex: 1 1 220px; min-width: 0; }
+.sub-item .name { font-weight: 600; }
+.badge {
+  display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: 1px;
+}
+.badge.manual { background: #f3f4f6; color: var(--muted); }
+.meta { color: var(--muted); font-size: 13px; }
+.days { font-weight: 700; white-space: nowrap; }
+.days.overdue, .days.urgent { color: var(--red); }
+.days.soon { color: var(--orange); }
+.days.near { color: var(--amber); }
+.days.ok { color: var(--green); }
+.sub-item.overdue, .sub-item.urgent { background: var(--red-bg); border-color: #fecaca; }
+.sub-item.soon { background: var(--orange-bg); border-color: #fed7aa; }
+.sub-item.near { background: var(--amber-bg); border-color: #fde68a; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.actions button { padding: 5px 10px; font-size: 13px; }
+.empty, .hint { color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 110px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.bar-track { background: #eef0f6; border-radius: 999px; height: 14px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); border-radius: 999px; }
+dialog { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; width: min(480px, 92vw); }
+dialog::backdrop { background: rgba(15, 23, 42, .45); }
+dialog label { display: block; margin: 10px 0; font-size: 14px; }
+dialog input, dialog select { width: 100%; margin-top: 4px; }
+dialog .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+dialog .check input { width: auto; }
+.error { color: var(--red); min-height: 1.2em; margin: 4px 0; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+footer { text-align: center; color: var(--muted); padding: 10px 16px 34px; font-size: 13px; }
+@media (max-width: 640px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .bar-row { grid-template-columns: 70px 1fr 90px; }
+  dialog .row { grid-template-columns: 1fr; }
+}
