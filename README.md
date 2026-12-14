@@ -18,7 +18,7 @@
 
 ## 🚀 怎么用
 
-**方式一：在线用**——打开本仓库的 GitHub Pages 地址即可（发布后补充）。
+**方式一：在线用**——打开 https://hwjlyy.github.io/subscription-tracker-cn/ 即可。
 
 **方式二：离线用**——下载本仓库，解压后双击 `index.html`。
 没有外部依赖（无 CDN、无框架、无构建步骤），断网也能跑。
